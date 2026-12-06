@@ -87,7 +87,7 @@ public class BigramModel {
         int vocabSize = 0;
         BufferedReader br = new BufferedReader(new FileReader(fileName));
         String line;
-        while ((line = br.readLine()) != null) {
+        while ((line = br.readLine()) != null && vocabSize < MAX_VOCABULARY_SIZE) {
             String[] tokens = line.split("\\s+");
             for (int i = 0; i < tokens.length; i++) {
                 String normalizedWord = normalizeWord(tokens[i]);
@@ -195,7 +195,7 @@ public class BigramModel {
         if (sentence == null || sentence.isEmpty()) {
             return true;
         }
-        String[] words = sentence.split(" ");
+        String[] words = sentence.split("\\s+");
         if (words.length == 1) {
             return findIndex(mVocabulary, words[0]) != ELEMENT_NOT_FOUND;
         }
