@@ -154,7 +154,35 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void loadModel(String fileName) throws IOException { // Question 4
-        // TODO: implement
+        BufferedReader vocReader = new BufferedReader(new FileReader(fileName + VOC_FILE_SUFFIX));
+        String firstLine = vocReader.readLine();
+        int vocabSize = Integer.parseInt(firstLine.split(" ")[0]);
+        String[] vocabulary = new String[vocabSize];
+        for (int i = 0; i < vocabSize; i++) {
+            String line = vocReader.readLine();
+            int comma = line.indexOf(',');
+            int index = Integer.parseInt(line.substring(0, comma));
+            String word = line.substring(comma + 1);
+            vocabulary[index] = word;
+
+        }
+        vocReader.close();
+        int[][] counts = new int[vocabSize][vocabSize];
+        BufferedReader countsReader = new BufferedReader(new FileReader(fileName + COUNTS_FILE_SUFFIX));
+        String line;
+        while ((line = countsReader.readLine()) != null) {
+            String[] parts = line.split(":");
+            String[] indices = parts[0].split(",");
+            int index1 = Integer.parseInt(indices[0]);
+            int index2 = Integer.parseInt(indices[1]);
+            int count = Integer.parseInt(parts[1]);
+            counts[index1][index2] = count;
+
+        }
+        countsReader.close();
+        mVocabulary = vocabulary;
+        mBigramCounts = counts;
+
     }
 
     /*
@@ -162,7 +190,7 @@ public class BigramModel {
      * @pre: the method initModel was called (the language model is initialized)
      * @pre: each two words in the sentence are separated with a single space
      * @post: if sentence is probable, according to the model, $ret = true, else, $ret = false
-     */
+     *
     public boolean isLegalSentence(String sentence) { // Question 5
         // TODO: implement
         return false;
