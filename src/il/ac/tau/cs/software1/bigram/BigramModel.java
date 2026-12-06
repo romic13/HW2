@@ -190,7 +190,7 @@ public class BigramModel {
      * @pre: the method initModel was called (the language model is initialized)
      * @pre: each two words in the sentence are separated with a single space
      * @post: if sentence is probable, according to the model, $ret = true, else, $ret = false
-     *
+     */
     public boolean isLegalSentence(String sentence) { // Question 5
         // TODO: implement
         return false;
